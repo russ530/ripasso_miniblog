@@ -1,8 +1,8 @@
 export interface Post {
   id: number;
-  title: string;
-  content: string;
-  author: string;
-  createdAt: Date;
+  titolo: string;
+  contenuto: string;
+  autore: string;
+  dataCreazione: Date;
   tags: string[];
 }

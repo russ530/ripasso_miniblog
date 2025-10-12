@@ -14,8 +14,8 @@ import { PostService } from '../../services/post.service';
 })
 export class PostListComponent implements OnInit {
   posts: Post[] = [];
-  filteredPosts: Post[] = [];
-  searchTerm: string = '';
+  postsFiltrati: Post[] = [];
+  termineRicerca: string = '';
 
   constructor(
     private postService: PostService,
@@ -23,47 +23,60 @@ export class PostListComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.loadPosts();
+    this.caricaPosts();
   }
 
-  loadPosts(): void {
+  caricaPosts(): void {
     this.posts = this.postService.getPosts();
-    this.filteredPosts = this.posts;
+    this.postsFiltrati = this.posts;
   }
 
-  onSearch(): void {
-    if (!this.searchTerm) {
-      this.filteredPosts = this.posts;
+  onRicerca(): void {
+    if (!this.termineRicerca) {
+      this.postsFiltrati = this.posts;
       return;
     }
 
-    const term = this.searchTerm.toLowerCase();
-    this.filteredPosts = this.posts.filter(post =>
-      post.title.toLowerCase().includes(term) ||
-      post.content.toLowerCase().includes(term) ||
-      post.author.toLowerCase().includes(term) ||
-      post.tags.some(tag => tag.toLowerCase().includes(term))
+    const termine = this.termineRicerca.toLowerCase();
+    this.postsFiltrati = this.posts.filter(post =>
+      post.titolo.toLowerCase().includes(termine) ||
+      post.contenuto.toLowerCase().includes(termine) ||
+      post.autore.toLowerCase().includes(termine) ||
+      post.tags.some(tag => tag.toLowerCase().includes(termine))
     );
   }
 
-  viewPost(id: number): void {
+  visualizzaPost(id: number): void {
     this.router.navigate(['/post', id]);
   }
 
-  editPost(id: number): void {
-    this.router.navigate(['/edit', id]);
+  modificaPost(id: number): void {
+    this.router.navigate(['/modifica', id]);
   }
 
-  deletePost(id: number): void {
-    if (confirm('Are you sure you want to delete this post?')) {
-      this.postService.deletePost(id);
-      this.loadPosts();
+  eliminaPost(id: number): void {
+    if (confirm('Sei sicuro di voler eliminare questo post?')) {
+      this.postService.eliminaPost(id);
+      this.caricaPosts();
     }
   }
 
-  getTagClass(tag: string): string {
-    const colors = ['primary', 'success', 'danger', 'warning', 'info', 'secondary'];
-    const index = tag.charCodeAt(0) % colors.length;
-    return `badge bg-${colors[index]}`;
+  getClasseTag(tag: string): string {
+    const colori = ['primary', 'success', 'danger', 'warning', 'info', 'secondary'];
+    const indice = tag.charCodeAt(0) % colori.length;
+    return `badge bg-${colori[indice]}`;
+  }
+
+  // METODI PER I BOTTONI AGGIUNTIVI
+  suInformazioni(): void {
+    alert('MiniBlog - Una semplice applicazione per gestire post e articoli. Sviluppata con Angular e Bootstrap.');
+  }
+
+  suContatti(): void {
+    alert('Contattaci all\'email: info@miniblog.it');
+  }
+
+  suAiuto(): void {
+    alert('Guida: Clicca su "Nuovo Post" per creare un articolo, usa la barra di ricerca per trovare contenuti specifici.');
   }
 }

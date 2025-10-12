@@ -29,19 +29,28 @@ export class PostDetailComponent implements OnInit {
     }
   }
 
-  goBack(): void {
+  tornaIndietro(): void {
     this.router.navigate(['/']);
   }
 
-  editPost(): void {
+  modificaPost(): void {
     if (this.post) {
-      this.router.navigate(['/edit', this.post.id]);
+      this.router.navigate(['/modifica', this.post.id]);
     }
   }
 
-  getTagClass(tag: string): string {
-    const colors = ['primary', 'success', 'danger', 'warning', 'info', 'secondary'];
-    const index = tag.charCodeAt(0) % colors.length;
-    return `badge bg-${colors[index]}`;
+  condividiPost(): void {
+    if (this.post) {
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(() => {
+        alert('Link del post copiato negli appunti!');
+      });
+    }
+  }
+
+  getClasseTag(tag: string): string {
+    const colori = ['primary', 'success', 'danger', 'warning', 'info', 'secondary'];
+    const indice = tag.charCodeAt(0) % colori.length;
+    return `badge bg-${colori[indice]}`;
   }
 }

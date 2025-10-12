@@ -8,97 +8,97 @@ export class PostService {
   private posts: Post[] = [
     {
       id: 1,
-      title: 'Getting Started with Angular',
-      content: 'Angular is a platform for building mobile and desktop web applications...',
-      author: 'John Doe',
-      createdAt: new Date('2024-01-15'),
+      titolo: 'Introduzione ad Angular',
+      contenuto: 'Angular è un framework per costruire applicazioni web moderne. Combina template dichiarativi, dependency injection, tooling end-to-end e best practice integrate per risolvere le sfide dello sviluppo.',
+      autore: 'Mario Rossi',
+      dataCreazione: new Date('2024-01-15'),
       tags: ['angular', 'javascript', 'web']
     },
     {
       id: 2,
-      title: 'TypeScript Best Practices',
-      content: 'TypeScript brings static typing to JavaScript...',
-      author: 'Jane Smith',
-      createdAt: new Date('2024-01-14'),
-      tags: ['typescript', 'programming']
+      titolo: 'Migliori Pratiche TypeScript',
+      contenuto: 'TypeScript porta la tipizzazione statica a JavaScript, aiutandoti a catturare errori in anticipo e scrivere codice più mantenibile. Alcune best practice includono l\'uso della modalità strict, definizioni di tipo corrette e sfruttamento delle interfacce.',
+      autore: 'Laura Bianchi',
+      dataCreazione: new Date('2024-01-14'),
+      tags: ['typescript', 'programmazione']
     },
     {
       id: 3,
-      title: 'Web Development Trends 2024',
-      content: 'The web development landscape continues to evolve rapidly...',
-      author: 'Mike Johnson',
-      createdAt: new Date('2024-01-13'),
-      tags: ['web', 'trends', 'development']
+      titolo: 'Trend Sviluppo Web 2024',
+      contenuto: 'Il panorama dello sviluppo web continua ad evolversi rapidamente. Trend chiave per il 2024 includono integrazione AI, progressive web apps, architettura serverless e maggiore focus su accessibilità e performance web.',
+      autore: 'Giuseppe Verdi',
+      dataCreazione: new Date('2024-01-13'),
+      tags: ['web', 'trend', 'sviluppo']
     },
     {
       id: 4,
-      title: 'CSS Grid vs Flexbox',
-      content: 'When to use CSS Grid and when to use Flexbox...',
-      author: 'Sarah Wilson',
-      createdAt: new Date('2024-01-12'),
+      titolo: 'CSS Grid vs Flexbox',
+      contenuto: 'Quando usare CSS Grid e quando usare Flexbox? Grid è perfetto per layout bidimensionali (righe e colonne), mentre Flexbox eccelle in layout monodimensionali (solo riga o solo colonna).',
+      autore: 'Anna Neri',
+      dataCreazione: new Date('2024-01-12'),
       tags: ['css', 'layout', 'web-design']
     },
     {
       id: 5,
-      title: 'RxJS Patterns for Angular',
-      content: 'Reactive programming with RxJS in Angular applications...',
-      author: 'Tom Brown',
-      createdAt: new Date('2024-01-11'),
-      tags: ['rxjs', 'angular', 'reactive']
+      titolo: 'Pattern RxJS per Angular',
+      contenuto: 'La programmazione reattiva con RxJS nelle applicazioni Angular fornisce pattern potenti per gestire operazioni asincrone. Impara osservabili, subject e operatori per costruire applicazioni responsive.',
+      autore: 'Luca Gialli',
+      dataCreazione: new Date('2024-01-11'),
+      tags: ['rxjs', 'angular', 'reattivo']
     }
   ];
 
   private storageKey = 'mini-blog-posts';
 
   constructor() {
-    this.loadFromLocalStorage();
+    this.caricaDaLocalStorage();
   }
 
   getPosts(): Post[] {
-    return this.posts.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    return this.posts.sort((a, b) => new Date(b.dataCreazione).getTime() - new Date(a.dataCreazione).getTime());
   }
 
   getPostById(id: number): Post | undefined {
     return this.posts.find(post => post.id === id);
   }
 
-  addPost(post: Omit<Post, 'id' | 'createdAt'>): void {
-    const newPost: Post = {
+  aggiungiPost(post: Omit<Post, 'id' | 'dataCreazione'>): void {
+    const nuovoPost: Post = {
       ...post,
-      id: this.generateId(),
-      createdAt: new Date()
+      id: this.generaId(),
+      dataCreazione: new Date()
     };
-    this.posts.push(newPost);
-    this.saveToLocalStorage();
+    this.posts.push(nuovoPost);
+    this.salvaInLocalStorage();
   }
 
-  updatePost(id: number, updatedPost: Partial<Post>): void {
+  aggiornaPost(id: number, postAggiornato: Partial<Post>): void {
     const index = this.posts.findIndex(post => post.id === id);
     if (index !== -1) {
-      this.posts[index] = { ...this.posts[index], ...updatedPost };
-      this.saveToLocalStorage();
+      this.posts[index] = { ...this.posts[index], ...postAggiornato };
+      this.salvaInLocalStorage();
     }
   }
 
-  deletePost(id: number): void {
+  eliminaPost(id: number): void {
     this.posts = this.posts.filter(post => post.id !== id);
-    this.saveToLocalStorage();
+    this.salvaInLocalStorage();
   }
 
-  private generateId(): number {
+  private generaId(): number {
     return this.posts.length > 0 ? Math.max(...this.posts.map(p => p.id)) + 1 : 1;
   }
 
-  private saveToLocalStorage(): void {
+  private salvaInLocalStorage(): void {
     localStorage.setItem(this.storageKey, JSON.stringify(this.posts));
   }
 
-  private loadFromLocalStorage(): void {
-    const stored = localStorage.getItem(this.storageKey);
-    if (stored) {
-      this.posts = JSON.parse(stored).map((post: any) => ({
+  private caricaDaLocalStorage(): void {
+    const salvato = localStorage.getItem(this.storageKey);
+    if (salvato) {
+      this.posts = JSON.parse(salvato).map((post: any) => ({
         ...post,
-        createdAt: new Date(post.createdAt)
+        dataCreazione: new Date(post.dataCreazione)
       }));
     }
   }

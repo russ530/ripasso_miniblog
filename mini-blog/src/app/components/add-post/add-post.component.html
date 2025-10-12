@@ -1,78 +1,95 @@
 <div class="container mt-4">
   <div class="row justify-content-center">
     <div class="col-lg-8">
-      <h2 class="mb-4">{{ title }}</h2>
+      <h2 class="mb-4">{{ titolo }}</h2>
       
       <form (ngSubmit)="onSubmit()" #postForm="ngForm">
         <div class="card">
           <div class="card-body">
-            <!-- Title -->
+            <!-- Titolo -->
             <div class="mb-3">
-              <label for="title" class="form-label">Title</label>
-              <input type="text" class="form-control" id="title" 
-                     [(ngModel)]="post.title" name="title" 
-                     required minlength="3" #title="ngModel">
-              <div *ngIf="title.invalid && title.touched" class="text-danger">
-                <small *ngIf="title.errors?.['required']">Title is required</small>
-                <small *ngIf="title.errors?.['minlength']">Title must be at least 3 characters</small>
+              <label for="titolo" class="form-label">Titolo *</label>
+              <input type="text" class="form-control" id="titolo" 
+                     [(ngModel)]="post.titolo" name="titolo" 
+                     required minlength="3" #titolo="ngModel"
+                     placeholder="Inserisci un titolo accattivante">
+              <div *ngIf="titolo.invalid && titolo.touched" class="text-danger">
+                <small *ngIf="titolo.errors?.['required']">Il titolo è obbligatorio</small>
+                <small *ngIf="titolo.errors?.['minlength']">Il titolo deve essere di almeno 3 caratteri</small>
               </div>
             </div>
 
-            <!-- Author -->
+            <!-- Autore -->
             <div class="mb-3">
-              <label for="author" class="form-label">Author</label>
-              <input type="text" class="form-control" id="author" 
-                     [(ngModel)]="post.author" name="author" 
-                     required #author="ngModel">
-              <div *ngIf="author.invalid && author.touched" class="text-danger">
-                <small>Author is required</small>
+              <label for="autore" class="form-label">Autore *</label>
+              <input type="text" class="form-control" id="autore" 
+                     [(ngModel)]="post.autore" name="autore" 
+                     required #autore="ngModel"
+                     placeholder="Il tuo nome">
+              <div *ngIf="autore.invalid && autore.touched" class="text-danger">
+                <small>L'autore è obbligatorio</small>
               </div>
             </div>
 
             <!-- Tags -->
             <div class="mb-3">
-              <label class="form-label">Tags</label>
+              <label class="form-label">Tags *</label>
               <div class="input-group mb-2">
                 <input type="text" class="form-control" 
-                       [(ngModel)]="currentTag" name="currentTag" 
-                       placeholder="Add a tag" (keyup.enter)="addTag(); $event.preventDefault()">
-                <button class="btn btn-outline-secondary" type="button" (click)="addTag()">
-                  <i class="bi bi-plus"></i> Add
+                       [(ngModel)]="tagCorrente" name="tagCorrente" 
+                       placeholder="Aggiungi un tag" (keyup.enter)="aggiungiTag(); $event.preventDefault()">
+                <button class="btn btn-outline-secondary" type="button" (click)="aggiungiTag()">
+                  <i class="bi bi-plus"></i> Aggiungi
                 </button>
               </div>
-              <div *ngIf="post.tags && post.tags.length > 0" class="d-flex flex-wrap gap-1">
-                <span *ngFor="let tag of post.tags" class="badge bg-primary">
+              <div *ngIf="post.tags && post.tags.length > 0" class="d-flex flex-wrap gap-1 mb-2">
+                <span *ngFor="let tag of post.tags" class="badge bg-primary d-flex align-items-center">
                   {{ tag }}
                   <button type="button" class="btn-close btn-close-white ms-1" 
-                          (click)="removeTag(tag)" style="font-size: 0.7rem;"></button>
+                          (click)="rimuoviTag(tag)" style="font-size: 0.7rem;"></button>
                 </span>
               </div>
-              <small class="text-muted">Press Enter or click Add to include tags</small>
+              <small class="text-muted">Premi Invio o clicca Aggiungi per includere tags. Almeno un tag è obbligatorio.</small>
             </div>
 
-            <!-- Content -->
+            <!-- Contenuto -->
             <div class="mb-3">
-              <label for="content" class="form-label">Content</label>
-              <textarea class="form-control" id="content" rows="8" 
-                        [(ngModel)]="post.content" name="content" 
-                        required minlength="10" #content="ngModel"></textarea>
-              <div *ngIf="content.invalid && content.touched" class="text-danger">
-                <small *ngIf="content.errors?.['required']">Content is required</small>
-                <small *ngIf="content.errors?.['minlength']">Content must be at least 10 characters</small>
+              <label for="contenuto" class="form-label">Contenuto *</label>
+              <textarea class="form-control" id="contenuto" rows="8" 
+                        [(ngModel)]="post.contenuto" name="contenuto" 
+                        required minlength="10" #contenuto="ngModel"
+                        placeholder="Scrivi il contenuto del tuo post..."></textarea>
+              <div *ngIf="contenuto.invalid && contenuto.touched" class="text-danger">
+                <small *ngIf="contenuto.errors?.['required']">Il contenuto è obbligatorio</small>
+                <small *ngIf="contenuto.errors?.['minlength']">Il contenuto deve essere di almeno 10 caratteri</small>
               </div>
+              <small class="text-muted">Caratteri: {{ post.contenuto?.length || 0 }}</small>
             </div>
           </div>
 
           <div class="card-footer">
-            <div class="d-flex gap-2 justify-content-end">
-              <button type="button" class="btn btn-outline-secondary" 
-                      (click)="onCancel()">
-                Cancel
-              </button>
-              <button type="submit" class="btn btn-primary" 
-                      [disabled]="!isFormValid()">
-                {{ isEditMode ? 'Update' : 'Publish' }} Post
-              </button>
+            <div class="d-flex gap-2 justify-content-between flex-wrap">
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary" 
+                        (click)="onAnteprima()">
+                  <i class="bi bi-eye"></i> Anteprima
+                </button>
+                <button type="button" class="btn btn-outline-warning" 
+                        (click)="onPulisci()">
+                  <i class="bi bi-eraser"></i> Pulisci
+                </button>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-danger" 
+                        (click)="onAnnulla()">
+                  <i class="bi bi-x-circle"></i> Annulla
+                </button>
+                <button type="submit" class="btn btn-primary" 
+                        [disabled]="!isFormValido()">
+                  <i class="bi bi-check-circle"></i> 
+                  {{ isModalitaModifica ? 'Aggiorna' : 'Pubblica' }} Post
+                </button>
+              </div>
             </div>
           </div>
         </div>
