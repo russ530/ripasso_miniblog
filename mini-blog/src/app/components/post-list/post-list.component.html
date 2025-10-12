@@ -1,0 +1,76 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3">Mini Blog</h1>
+        <button class="btn btn-primary" routerLink="/add">
+          <i class="bi bi-plus-circle"></i> Add New Post
+        </button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Search posts..." 
+                   [(ngModel)]="searchTerm" (input)="onSearch()">
+            <span class="input-group-text">
+              <i class="bi bi-search"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Posts List -->
+      <div *ngIf="filteredPosts.length > 0; else noPosts">
+        <div *ngFor="let post of filteredPosts" class="card mb-3 post-card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="flex-grow-1">
+                <h5 class="card-title mb-2">{{ post.title }}</h5>
+                <p class="card-text text-muted mb-2">
+                  By {{ post.author }} • {{ post.createdAt | date:'medium' }}
+                </p>
+                <p class="card-text mb-3">
+                  {{ post.content | slice:0:150 }}{{ post.content.length > 150 ? '...' : '' }}
+                </p>
+                <div class="mb-3">
+                  <span *ngFor="let tag of post.tags" 
+                        [class]="getTagClass(tag)" 
+                        class="me-1">
+                    {{ tag }}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm" 
+                      (click)="viewPost(post.id)">
+                <i class="bi bi-eye"></i> View
+              </button>
+              <button class="btn btn-outline-secondary btn-sm" 
+                      (click)="editPost(post.id)">
+                <i class="bi bi-pencil"></i> Edit
+              </button>
+              <button class="btn btn-outline-danger btn-sm" 
+                      (click)="deletePost(post.id)">
+                <i class="bi bi-trash"></i> Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noPosts>
+        <div class="text-center py-5">
+          <i class="bi bi-file-text display-1 text-muted"></i>
+          <h3 class="mt-3">No posts found</h3>
+          <p class="text-muted">Try adjusting your search or create a new post.</p>
+          <button class="btn btn-primary" routerLink="/add">
+            Create Your First Post
+          </button>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

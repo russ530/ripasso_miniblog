@@ -1,0 +1,82 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h2 class="mb-4">{{ title }}</h2>
+      
+      <form (ngSubmit)="onSubmit()" #postForm="ngForm">
+        <div class="card">
+          <div class="card-body">
+            <!-- Title -->
+            <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+              <input type="text" class="form-control" id="title" 
+                     [(ngModel)]="post.title" name="title" 
+                     required minlength="3" #title="ngModel">
+              <div *ngIf="title.invalid && title.touched" class="text-danger">
+                <small *ngIf="title.errors?.['required']">Title is required</small>
+                <small *ngIf="title.errors?.['minlength']">Title must be at least 3 characters</small>
+              </div>
+            </div>
+
+            <!-- Author -->
+            <div class="mb-3">
+              <label for="author" class="form-label">Author</label>
+              <input type="text" class="form-control" id="author" 
+                     [(ngModel)]="post.author" name="author" 
+                     required #author="ngModel">
+              <div *ngIf="author.invalid && author.touched" class="text-danger">
+                <small>Author is required</small>
+              </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="mb-3">
+              <label class="form-label">Tags</label>
+              <div class="input-group mb-2">
+                <input type="text" class="form-control" 
+                       [(ngModel)]="currentTag" name="currentTag" 
+                       placeholder="Add a tag" (keyup.enter)="addTag(); $event.preventDefault()">
+                <button class="btn btn-outline-secondary" type="button" (click)="addTag()">
+                  <i class="bi bi-plus"></i> Add
+                </button>
+              </div>
+              <div *ngIf="post.tags && post.tags.length > 0" class="d-flex flex-wrap gap-1">
+                <span *ngFor="let tag of post.tags" class="badge bg-primary">
+                  {{ tag }}
+                  <button type="button" class="btn-close btn-close-white ms-1" 
+                          (click)="removeTag(tag)" style="font-size: 0.7rem;"></button>
+                </span>
+              </div>
+              <small class="text-muted">Press Enter or click Add to include tags</small>
+            </div>
+
+            <!-- Content -->
+            <div class="mb-3">
+              <label for="content" class="form-label">Content</label>
+              <textarea class="form-control" id="content" rows="8" 
+                        [(ngModel)]="post.content" name="content" 
+                        required minlength="10" #content="ngModel"></textarea>
+              <div *ngIf="content.invalid && content.touched" class="text-danger">
+                <small *ngIf="content.errors?.['required']">Content is required</small>
+                <small *ngIf="content.errors?.['minlength']">Content must be at least 10 characters</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="d-flex gap-2 justify-content-end">
+              <button type="button" class="btn btn-outline-secondary" 
+                      (click)="onCancel()">
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary" 
+                      [disabled]="!isFormValid()">
+                {{ isEditMode ? 'Update' : 'Publish' }} Post
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
